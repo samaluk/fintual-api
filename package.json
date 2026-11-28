@@ -29,7 +29,7 @@
 	"dependencies": {
 		"@actual-app/api": "26.11.0",
 		"@effect/platform-node": "4.1.7",
-		"effect": "4.1.6",
+		"effect": "4.1.7",
 		"imapflow": "2.12.2",
 		"mailparser": "3.15.0"
 	},
