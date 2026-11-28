@@ -193,10 +193,10 @@ importers:
         version: 26.11.0
       '@effect/platform-node':
         specifier: 4.1.7
-        version: 4.1.7(effect@4.1.6)(redis@6.2.1)
+        version: 4.1.7(effect@4.1.7)(redis@6.2.1)
       effect:
-        specifier: 4.1.6
-        version: 4.1.6
+        specifier: 4.1.7
+        version: 4.1.7
       imapflow:
         specifier: 2.12.2
         version: 2.12.2
@@ -212,7 +212,7 @@ importers:
         version: 0.73.7
       '@effect/vitest':
         specifier: 4.1.7
-        version: 4.1.7(effect@4.1.6)(vitest@5.1.2)
+        version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
       '@interfere/landmines':
         specifier: 0.3.2
         version: 0.3.2(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
@@ -1293,8 +1293,8 @@ packages:
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
 
-  effect@4.1.6:
-    resolution: {integrity: sha512-P3CxMsdcSCle/7/FnPILd9GJkNqGtduKam2LX9Xsb8LoOjmeQ9Kmsuh16JwtIthaxLyiTCOzUUt+PZsXIohl+A==}
+  effect@4.1.7:
+    resolution: {integrity: sha512-8QUe2XO3auHF5r7+bfIDWxyXlLA0sso4Sia1QYP+vrYA7qb3sq1u2eJmhyXGmKc8yZ+TY2SNxPozeMdyKmWing==}
 
   emoji-regex@10.6.0:
     resolution: {integrity: sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A==}
@@ -2140,19 +2140,19 @@ snapshots:
 
   '@bufbuild/protobuf@2.16.0': {}
 
-  '@effect/platform-node-shared@4.1.7(effect@4.1.6)':
+  '@effect/platform-node-shared@4.1.7(effect@4.1.7)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.1.6
+      effect: 4.1.7
       ws: 8.23.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.1.7(effect@4.1.6)(redis@6.2.1)':
+  '@effect/platform-node@4.1.7(effect@4.1.7)(redis@6.2.1)':
     dependencies:
-      '@effect/platform-node-shared': 4.1.7(effect@4.1.6)
-      effect: 4.1.6
+      '@effect/platform-node-shared': 4.1.7(effect@4.1.7)
+      effect: 4.1.7
       redis: 6.2.1
       undici: 8.13.1
     transitivePeerDependencies:
@@ -2190,9 +2190,9 @@ snapshots:
       '@effect/tsgo-win32-arm64': 0.73.7
       '@effect/tsgo-win32-x64': 0.73.7
 
-  '@effect/vitest@4.1.7(effect@4.1.6)(vitest@5.1.2)':
+  '@effect/vitest@4.1.7(effect@4.1.7)(vitest@5.1.2)':
     dependencies:
-      effect: 4.1.6
+      effect: 4.1.7
       vitest: 5.1.2(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(msw@3.0.8(@types/node@26.6.11)(typescript@7.0.2)(vite@8.2.1(@types/node@26.6.11)))(vite@8.2.1(@types/node@26.6.11))
 
   '@emnapi/core@1.11.2':
@@ -2788,7 +2788,7 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
 
-  effect@4.1.6: {}
+  effect@4.1.7: {}
 
   emoji-regex@10.6.0: {}
 
