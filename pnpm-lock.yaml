@@ -214,8 +214,8 @@ importers:
         specifier: 4.1.7
         version: 4.1.7(effect@4.1.7)(vitest@5.1.2)
       '@interfere/landmines':
-        specifier: 0.3.2
-        version: 0.3.2(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
+        specifier: 0.4.0
+        version: 0.4.0(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))
       '@types/mailparser':
         specifier: 3.9.0
         version: 3.9.0
@@ -452,8 +452,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@interfere/landmines@0.3.2':
-    resolution: {integrity: sha512-/fdJclUvPUTTFeq9ALcxTzAi6TGZM+oDnV0t1XUuW/49PQzAh1AHrZyHVGPcNAFdJfL4kWu9n2EHs2fLLmb0Vw==}
+  '@interfere/landmines@0.4.0':
+    resolution: {integrity: sha512-/ylJn+5umWpQvnDJYtYQRq4ul1p3LevAf02r74tx0VBYJky61AQvfAjST6HVNXVWrMLg+PIKvg+fm0946GqfHg==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       oxlint: '>=1.81.0'
@@ -2263,7 +2263,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.11
 
-  '@interfere/landmines@0.3.2(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))':
+  '@interfere/landmines@0.4.0(oxlint@1.95.0(oxlint-tsgolint@7.0.2009))':
     dependencies:
       '@babel/parser': 8.0.4
       '@babel/types': 8.0.4

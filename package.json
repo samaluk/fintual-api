@@ -13,7 +13,7 @@
 		"@actual-app/crdt": "3.1.4",
 		"@effect/tsgo": "0.73.7",
 		"@effect/vitest": "4.1.7",
-		"@interfere/landmines": "0.3.2",
+		"@interfere/landmines": "0.4.0",
 		"@types/mailparser": "3.9.0",
 		"@types/node": "26.6.11",
 		"@vitest/coverage-v8": "5.1.2",
