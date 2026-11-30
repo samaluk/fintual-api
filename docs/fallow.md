@@ -109,9 +109,11 @@ there is no lockfile-text version parser. Dependency changes can trigger extra
 scans, never fewer than the old version-only key. See the original
 [drift workflow evidence](fallow-drift-proof.md) for the gate's failure contract.
 
-Fallow packages are explicitly excluded from pnpm's release-age window, as
-recorded in `pnpm-workspace.yaml`. Frozen installs still use the committed
-lockfile; the drift workflow never resolves an upgrade itself.
+Fallow packages follow the one-day release-age window in `pnpm-workspace.yaml`.
+If staggered publishes leave a Renovate PR with only part of the group, wait
+until the CLI, companion, and Action are all eligible and update them together.
+Frozen installs still use the committed lockfile; the drift workflow never
+resolves an upgrade itself.
 
 ## Repository-specific configuration
 
