@@ -6,12 +6,26 @@ This document describes the repository's continuous integration design and recor
 
 `.github/workflows/pr-check.yml` organizes checks into four jobs:
 
-1. **`Lint, typecheck & format` (`static`)**: Runs Oxfmt, Oxlint, and TypeScript in parallel with testing.
+1. **`Lint, typecheck & format` (`static`)**: Runs Oxfmt, Oxlint, and TypeScript, and checks a frozen install for Linux ARM64 musl.
 2. **`Test with coverage` (`test`)**: Runs Vitest with V8 coverage in parallel with static checks, uploading `coverage/coverage-final.json` as an artifact.
 3. **`Fallow gate` (`gate`)**: Runs `pnpm fallow:ci` using the test coverage artifact.
 4. **`Fallow PR review` (`review`)**: Runs the authoritative changed-file Fallow audit and posts sticky PR review comments and Check Run annotations.
 
-Running static checks and tests concurrently minimizes total CI wall-clock time (~50s).
+Running static checks and tests concurrently minimizes total CI wall-clock time.
+
+## Node.js runtime coverage
+
+The static job installs from a clean checkout targeting `linux/arm64/musl`
+and checks the installed Node binary's ELF interpreter. It skips install
+scripts because it runs on a different architecture; this checks runtime
+selection, not application execution on Alpine. The glibc Docker build cannot
+catch a missing musl archive.
+
+Renovate skips Node.js 26.14.0 for managed runtime pins because neither Node.js
+download host publishes its Linux ARM64 musl archive ([PR #786]). Remove that
+version-specific rule if the archive becomes available.
+
+[PR #786]: https://github.com/samaluk/fintual-api/pull/786
 
 ## Known benign tooling notices and warnings
 

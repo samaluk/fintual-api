@@ -24,6 +24,12 @@
 			"groupSingleUpdates": true
 		},
 		{
+			"description": "Skip Node.js 26.14.0 while its Linux ARM64 musl archive is unavailable (PR #786)",
+			"matchDatasources": ["node-version"],
+			"matchPackageNames": ["node"],
+			"allowedVersions": "!/^v?26\\.14\\.0$/"
+		},
+		{
 			"matchPackageNames": [
 				"@actual-app/api"
 			],

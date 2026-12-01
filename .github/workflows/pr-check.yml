@@ -48,6 +48,16 @@ jobs:
       - name: Format check
         run: pnpm format:check
 
+      - name: Frozen install for Linux ARM64 musl
+        shell: bash
+        run: |
+          install_dir=$(mktemp -d "$RUNNER_TEMP/arm64-musl.XXXXXX")
+          trap 'rm -rf "$install_dir"' EXIT
+          git archive HEAD | tar -xf - -C "$install_dir"
+          cd "$install_dir"
+          pnpm install --frozen-lockfile --ignore-scripts --os=linux --cpu=arm64 --libc=musl
+          readelf -lW node_modules/node/bin/node | grep -F 'ld-musl-aarch64.so.1]'
+
   test:
     name: Test with coverage
     runs-on: ubuntu-latest
