@@ -20,7 +20,7 @@
     "enabled": true,
     "require": "complete",
     "projects": [
-      "tsconfig.json"
+      "tsconfig.fallow.json"
     ]
   },
   "rules": {
