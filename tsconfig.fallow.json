@@ -1,0 +1,9 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		// Fallow uses the package-name mapping to analyze the worker's entry point.
+		"paths": {
+			"fintual-api": ["./src/main.ts"]
+		}
+	}
+}
