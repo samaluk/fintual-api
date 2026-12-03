@@ -189,8 +189,8 @@ importers:
   .:
     dependencies:
       '@actual-app/api':
-        specifier: 26.11.0
-        version: 26.11.0
+        specifier: 26.12.0
+        version: 26.12.0
       '@effect/platform-node':
         specifier: 4.1.7
         version: 4.1.7(effect@4.1.7)(redis@6.2.1)
@@ -255,12 +255,12 @@ importers:
 
 packages:
 
-  '@actual-app/api@26.11.0':
-    resolution: {integrity: sha512-pDBwnbbZfEW0lh0NuiwsLLHSzgclHzRTUywN2P9DKnczNidqUIRoK39fRc4czerCToohuAj/tP+S344irhhKEA==}
+  '@actual-app/api@26.12.0':
+    resolution: {integrity: sha512-Tpzo/yleWR6+Nn3nDT0JET2vwceMG7kRuRy4ZRQ6idIlfOwKCHZwgetfg9GfqUHmV4Ai97UHo3KOnM6kwL5NiA==}
     engines: {node: '>=22'}
 
-  '@actual-app/core@26.11.0':
-    resolution: {integrity: sha512-4+Io7GJJ/TTSCF5nTUKqYy3BqYV8W0eR159d3A0Q1mxpsrBjSDlokiGruoDeuI6V8lDyoccL2+RhH9CLlR6owQ==}
+  '@actual-app/core@26.12.0':
+    resolution: {integrity: sha512-S/upwX/GHMfI0Of5z2nwanScP0FzzHfDgXvfvmVG4QpBRFdTrdRQVK/FMJApzgvzyteM/Pz+4iEY1JhGRHBqkw==}
 
   '@actual-app/crdt@3.1.4':
     resolution: {integrity: sha512-YSNj7kpTHCtJsxsQEks+IfyQOLYBXb4Xjs1Wm8KhSa4DOAcxySrEoFSZS+8h9v46SwMK9wtPfor43pvbaVfrEw==}
@@ -1016,6 +1016,10 @@ packages:
     resolution: {integrity: sha512-oELmoyA6ML9jDRMV3kgcMQFKxUfBU0yFVn6yTctVaLT5ygXnxH52I3TZEgV9EhXJC68/uFvE5Daj1/25c0Xa/A==}
     peerDependencies:
       selderee: ~0.12.0
+
+  '@sqlite.org/sqlite-wasm@3.54.1-build1':
+    resolution: {integrity: sha512-foW427VBLJ3G87bsnvQTZCc9zYe0Fq1wH0pz1I6BlKLKXcArIAyTkHtq0iT2llmhcMQt9T/p6l5PpQQh+6O8uQ==}
+    engines: {node: '>=22'}
 
   '@tybys/wasm-util@0.10.5':
     resolution: {integrity: sha512-dOGOPxlaNV+G046mZzN+9C0dAcQZeSKcXiVaM0TYy/LM4ttTmgSBDxYfovcYI8Em3+eAbiAYpvWLOv8+ZVRJKA==}
@@ -2077,19 +2081,20 @@ packages:
 
 snapshots:
 
-  '@actual-app/api@26.11.0':
+  '@actual-app/api@26.12.0':
     dependencies:
-      '@actual-app/core': 26.11.0
+      '@actual-app/core': 26.12.0
       '@actual-app/crdt': 3.1.4(patch_hash=435533a0529616296470580da3fd1445a800e67b685c40cab90b915ea3f64854)
       better-sqlite3: 13.0.3
       compare-versions: 6.1.1
       uuid: 14.0.3
 
-  '@actual-app/core@26.11.0':
+  '@actual-app/core@26.12.0':
     dependencies:
       '@jlongster/sql.js': 1.6.7
       '@rschedule/core': 1.5.0
       '@rschedule/standard-date-adapter': 1.5.0(@rschedule/core@1.5.0)
+      '@sqlite.org/sqlite-wasm': 3.54.1-build1
       absurd-sql: 0.0.54
       better-sqlite3: 13.0.3
       csv-parse: 7.0.3
@@ -2580,6 +2585,8 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
       selderee: 0.12.0
+
+  '@sqlite.org/sqlite-wasm@3.54.1-build1': {}
 
   '@tybys/wasm-util@0.10.5':
     dependencies:
