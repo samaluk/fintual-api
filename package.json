@@ -12,7 +12,7 @@
 	"devDependencies": {
 		"@actual-app/crdt": "3.1.4",
 		"@effect/tsgo": "0.74.1",
-		"@effect/vitest": "4.1.7",
+		"@effect/vitest": "4.2.0",
 		"@interfere/landmines": "0.4.0",
 		"@types/mailparser": "3.9.0",
 		"@types/node": "26.6.11",
@@ -28,8 +28,8 @@
 	},
 	"dependencies": {
 		"@actual-app/api": "26.12.0",
-		"@effect/platform-node": "4.1.7",
-		"effect": "4.1.7",
+		"@effect/platform-node": "4.2.0",
+		"effect": "4.2.0",
 		"imapflow": "2.12.2",
 		"mailparser": "3.15.1"
 	},
