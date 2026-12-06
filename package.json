@@ -19,7 +19,7 @@
 		"@vitest/coverage-v8": "5.1.2",
 		"fallow": "3.53.0",
 		"fallow-type-aware": "3.53.0",
-		"msw": "3.0.8",
+		"msw": "3.0.9",
 		"oxfmt": "0.81.0",
 		"oxlint": "1.96.0",
 		"oxlint-tsgolint": "7.0.2009",
