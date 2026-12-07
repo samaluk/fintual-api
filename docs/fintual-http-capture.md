@@ -83,5 +83,5 @@ Captures are written to **`tmp/fintual-capture.har`** (the `tmp/` directory is g
 
 | File | Role |
 |------|------|
-| [`bin/capture-fintual-har.sh`](../bin/capture-fintual-har.sh) | `pnpm capture:har` — HAR start, sign-in (from `.env` Fintual fields via [`bin/load-fintual-env-for-capture.mjs`](../bin/load-fintual-env-for-capture.mjs)), optional pause for 2FA, in-page GQL eval from [`bin/fintual-gql-eval-fragment.mjs`](../bin/fintual-gql-eval-fragment.mjs) + [`bin/fintual-goal-performance.graphql`](../bin/fintual-goal-performance.graphql), HAR stop. |
+| [`bin/capture-fintual-har.sh`](../bin/capture-fintual-har.sh) | `vp run capture:har` — HAR start, sign-in (from `.env` Fintual fields via [`bin/load-fintual-env-for-capture.mjs`](../bin/load-fintual-env-for-capture.mjs)), optional pause for 2FA, in-page GQL eval from [`bin/fintual-gql-eval-fragment.mjs`](../bin/fintual-gql-eval-fragment.mjs) + [`bin/fintual-goal-performance.graphql`](../bin/fintual-goal-performance.graphql), HAR stop. |
 | [`src/fintual/performance.ts`](../src/fintual/performance.ts) | `FintualPerformance`: sign-in + `initiate_login` + optional `finalize_login_web` + Goal Performance Data requests, then fold → validate → write. |

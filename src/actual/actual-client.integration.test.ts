@@ -19,7 +19,7 @@ import {
 import { it } from "@effect/vitest"
 import { Effect, Redacted } from "effect"
 import { TestClock } from "effect/testing"
-import { afterAll, beforeAll, expect, vi, type TestContext } from "vitest"
+import { afterAll, beforeAll, expect, vi, type TestContext } from "vite-plus/test"
 
 import type { ActualConfig } from "../env.ts"
 import type { PerformanceSnapshot } from "../performance-snapshot.ts"

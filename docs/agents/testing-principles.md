@@ -113,16 +113,16 @@ resolvable declarations; it does not change the runtime protocol implementation.
 
 ## Running tests
 
-Vitest is the test runner. Run the complete suite with:
+Run the complete Vitest suite through Vite+:
 
 ```sh
-pnpm test
+vp test
 ```
 
-During development, pass a file path through the package script to run a focused test file:
+During development, pass a file path to run a focused test file:
 
 ```sh
-pnpm test src/fintual/performance.test.ts
+vp test src/fintual/performance.test.ts
 ```
 
 The pre-push hook runs the complete project checks. Do not run these commands
@@ -130,9 +130,7 @@ routinely before handoff; run an individual command when diagnosing a hook
 failure or when explicitly requested:
 
 ```sh
-pnpm test
-pnpm typecheck
-pnpm lint
-pnpm format:check
-pnpm fallow:ci
+vp run check
+vp run test:coverage
+vp run fallow:ci
 ```

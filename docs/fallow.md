@@ -9,7 +9,7 @@ binary through `pnpm exec fallow`. Setup follows the
 
 ## Gate and hooks
 
-`pnpm fallow:ci` runs two native commands:
+`vp run fallow:ci` runs two native commands:
 
 1. `fallow audit --coverage coverage/coverage-final.json` checks changed files
    with the configured `audit.gate: all` policy.
@@ -34,16 +34,16 @@ Two upstream behaviors need explicit settings:
 
 `hk.pkl` remains the only hook manager. Pre-commit formats and lints staged
 TypeScript, re-stages safe fixes, and runs
-`pnpm exec fallow audit --staged --quiet` against the staged index, not unstaged
+`vp run fallow:audit:staged` against the staged index, not unstaged
 working-tree edits. Pre-push generates real test coverage before running
 `fallow:ci`, alongside the repository's formatting, linting, and type checks. Full verification belongs
 at this hook boundary; focused diagnostic probes are appropriate during changes.
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm fallow:audit:staged` | Coverage-free staged-index audit, matching the direct hk command |
-| `pnpm fallow:audit` | Coverage-aware audit against the branch base |
-| `pnpm fallow:ci` | Covered changed-file audit and full-repository gate |
+| `vp run fallow:audit:staged` | Coverage-free staged-index audit used by hk |
+| `vp run fallow:audit` | Coverage-aware audit against the branch base |
+| `vp run fallow:ci` | Covered changed-file audit and full-repository gate |
 
 Coverage-aware commands require `coverage/coverage-final.json` from Vitest.
 Missing explicit coverage is an analyzer error, not a fallback to estimated
@@ -123,20 +123,20 @@ resolves an upgrade itself.
 | `adapter-fintual` | `src/fintual/**` | `shared` |
 | `shared` | `src/env.ts`, `src/log.ts`, `src/logging.ts`, `src/log-test-fixtures.ts`, `src/performance-snapshot.ts` | No extra zone rule |
 | `app` | `src/*.ts` | `shared` and both adapters |
+| `tooling` | `vite.config.ts` | No other zones |
 
-`requireAllFiles: true` rejects unclassified source files. `bin/**` and
-`vitest.config.ts` are intentional tooling exclusions. Other explicit entries
+`requireAllFiles: true` rejects unclassified source files. `bin/**` is an
+intentional tooling exclusion. Other explicit entries
 and exceptions represent usage the analyzer cannot infer:
 
 - `bin/**/*.mjs` includes shell/runtime-invoked helper modules.
 - `bin/fintual-goal-performance.graphql` is loaded through `fs`.
-- `@effect/language-service` is the TypeScript plugin name implemented by
-  `@effect/tsgo`'s patched compiler, not a separately installed dependency.
-  Fallow already recognizes `@effect/tsgo` through the `effect-tsgo` binary in
-  `prepare`, so the package itself does not need an exception.
-- `if`, `then`, and `fi` are shell keywords in `prepare`, not package binaries.
-  Fallow 3.40.0's script parser reports them as unlisted binaries; the exact
-  keyword exceptions keep real unlisted-binary findings enforced.
+- `@effect/language-service` names the TypeScript plugin implemented by
+  `@effect/tsgo`'s compiler wrapper. Fallow finds `@effect/tsgo` through the
+  `effect-tsgo` binary in the `check` script.
+- `if`, `then`, and `fi` are shell keywords in the `prepare` script that patches
+  the workspace TypeScript SDK for VS Code. The exact exceptions account for
+  Fallow reporting these keywords as unlisted binaries.
 
 ## Investigation
 

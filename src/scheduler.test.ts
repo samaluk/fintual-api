@@ -13,7 +13,7 @@ import {
   Result,
 } from "effect"
 import { TestClock } from "effect/testing"
-import { describe, expect } from "vitest"
+import { describe, expect } from "vite-plus/test"
 
 import { LoginFailed } from "./fintual/fintual-error.ts"
 import { runScheduler, type SchedulerOptions } from "./scheduler.ts"

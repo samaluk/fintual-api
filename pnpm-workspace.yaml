@@ -6,3 +6,11 @@ minimumReleaseAgeStrict: true
 minimumReleaseAge: 1440
 patchedDependencies:
   '@actual-app/crdt@3.1.4': patches/@actual-app__crdt@3.1.4.patch
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vitest: 5.1.2
+  vite-plus: 1.9.0
+  "@vitest/coverage-v8": 5.1.2
+overrides:
+  vite@*: "catalog:"
+  vitest@*: "catalog:"

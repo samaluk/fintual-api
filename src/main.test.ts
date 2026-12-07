@@ -1,7 +1,7 @@
 import { it } from "@effect/vitest"
 import { Cron, Effect, Fiber, Layer, Option, Redacted, Ref, Result } from "effect"
 import { TestClock } from "effect/testing"
-import { expect } from "vitest"
+import { expect } from "vite-plus/test"
 
 import {
   ActualConfigService,

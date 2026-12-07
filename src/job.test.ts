@@ -5,7 +5,7 @@ import { join } from "node:path"
 import { it } from "@effect/vitest"
 import { Cron, Effect, Layer, Option, Redacted, Result } from "effect"
 import { FetchHttpClient } from "effect/http"
-import { expect } from "vitest"
+import { expect } from "vite-plus/test"
 
 import { ActualSynchronization } from "./actual.ts"
 import { ActualClientFactory, type ActualClient } from "./actual/actual-client.ts"

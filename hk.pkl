@@ -1,22 +1,16 @@
 amends "package://github.com/jdx/hk/releases/download/v2.0.1/hk@2.0.1#/Config.pkl"
 import "package://github.com/jdx/hk/releases/download/v2.0.1/hk@2.0.1#/Builtins.pkl"
 
-local sourceGlobs = List("src/**/*.ts")
-
 local sourceChecks = new Mapping<String, Step> {
-    ["oxfmt"] = (Builtins.oxfmt) {
-        glob = sourceGlobs
-        prefix = List("pnpm", "exec")
+    ["source"] {
+        glob = List("src/**/*.ts")
         check_first = true
-        // These built-in fixtures cannot resolve repo-local pnpm binaries from their temp dirs.
-        tests = new Mapping<String, StepTest> {}
-    }
-    ["oxlint"] = (Builtins.ox_lint) {
-        glob = sourceGlobs
-        prefix = List("pnpm", "exec")
-        check_first = true
-        // These built-in fixtures cannot resolve repo-local pnpm binaries from their temp dirs.
-        tests = new Mapping<String, StepTest> {}
+        check = new Command {
+            argv = List("pnpm", "exec", "vp", "check", "{{files}}")
+        }
+        fix = new Command {
+            argv = List("pnpm", "exec", "vp", "check", "--fix", "{{files}}")
+        }
     }
 }
 
@@ -26,26 +20,25 @@ local sourceChecks = new Mapping<String, Step> {
 local stagedAudit = new Mapping<String, Step> {
     ["fallow-staged"] {
         check = new Command {
-            argv = List("pnpm", "exec", "fallow", "audit", "--staged", "--quiet")
+            argv = List("pnpm", "exec", "vp", "run", "fallow:audit:staged")
         }
     }
 }
 
 local projectChecks = new Mapping<String, Step> {
-    ...sourceChecks
-    ["typecheck"] {
+    ["static"] {
         check = new Command {
-            argv = List("pnpm", "run", "typecheck")
+            argv = List("pnpm", "exec", "vp", "run", "check")
         }
     }
     ["test"] {
         check = new Command {
-            argv = List("pnpm", "run", "test:coverage")
+            argv = List("pnpm", "exec", "vp", "run", "test:coverage")
         }
     }
     ["fallow"] {
         check = new Command {
-            argv = List("pnpm", "run", "fallow:ci")
+            argv = List("pnpm", "exec", "vp", "run", "fallow:ci")
         }
         depends = List("test")
     }

@@ -4,14 +4,13 @@
 
 The repo intentionally supports only these flows:
 
-- `pnpm schedule` runs the sync on the configured cron schedule when `RUN_MODE=schedule` is set (the container default)
-- `pnpm once` runs the full sync once
+- `vp run schedule` runs the sync on the configured cron schedule (the container default)
+- `vp run once` runs the full sync once
 - unattended 2FA retrieval via Gmail IMAP + app password
 
 ## Requirements
 
-- Node.js 24+
-- pnpm
+- Node.js and pnpm at the versions pinned in `package.json`
 - [hk](https://hk.jdx.dev/) 2.0.1+ (pinned in `mise.toml` for mise users)
 - Fintual credentials
 - Actual Budget server credentials
@@ -24,6 +23,9 @@ The repo intentionally supports only these flows:
 ```bash
 pnpm install
 ```
+
+   The commands below use `vp`. With a project-local installation, use
+   `pnpm exec vp`.
 
 1. Install hk 2.0.1+ (or run `mise install` to use the pinned version), then enable
    the repository's Git hooks. With Git 2.54+, the recommended one-time setup is:
@@ -97,11 +99,11 @@ echo "GMAIL_APP_PASSWORD=$(gcloud secrets versions access latest --secret=fintua
 
 ## Run Once
 
-Optionally type-check the project, then run the sync directly from the TypeScript source:
+Optionally run the static checks, then run the sync directly from the TypeScript source:
 
 ```bash
-pnpm typecheck
-pnpm once
+vp run check
+vp run once
 ```
 
 The worker will:
@@ -115,7 +117,7 @@ The worker will:
 To capture login and GraphQL traffic for analysis (HAR), use **agent-browser ≥ 0.22** and run:
 
 ```bash
-pnpm capture:har
+vp run capture:har
 ```
 
 Details and observed endpoints are in [`docs/fintual-http-capture.md`](docs/fintual-http-capture.md). Output goes to `tmp/fintual-capture.har` (gitignored).
@@ -131,8 +133,8 @@ locally, in git hooks, and in CI. See [`docs/fallow.md`](docs/fallow.md).
 [`hk`](https://hk.jdx.dev/) keeps local commits and pushes aligned with CI:
 
 - `commit-msg` requires commit subjects to follow the [Conventional Commits](https://www.conventionalcommits.org/) format.
-- `pre-commit` checks staged TypeScript with Oxfmt and Oxlint in parallel plus a fast Fallow audit of the staged diff. Safe fixes are applied and re-staged while unstaged changes are temporarily stashed.
-- `pre-push` checks the files being pushed with Oxfmt and Oxlint while running the full TypeScript, coverage, test, and Fallow gates in parallel.
+- `pre-commit` checks staged TypeScript with Vite+ and runs a fast Fallow audit of the staged diff. hk applies and re-stages safe fixes while unstaged changes are temporarily stashed.
+- `pre-push` runs the full static and coverage checks and then passes the coverage report to Fallow.
 
 Run the hooks explicitly when needed:
 

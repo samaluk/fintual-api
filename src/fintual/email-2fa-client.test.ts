@@ -4,7 +4,7 @@ import { createServer } from "node:net"
 import { it } from "@effect/vitest"
 import { Effect } from "effect"
 import { ImapFlow } from "imapflow"
-import { expect } from "vitest"
+import { expect } from "vite-plus/test"
 
 import {
   ImapFlowClient,

@@ -6,12 +6,16 @@ This document describes the repository's continuous integration design and recor
 
 `.github/workflows/pr-check.yml` organizes checks into four jobs:
 
-1. **`Lint, typecheck & format` (`static`)**: Runs Oxfmt, Oxlint, and TypeScript, and checks a frozen install for Linux ARM64 musl.
-2. **`Test with coverage` (`test`)**: Runs Vitest with V8 coverage in parallel with static checks, uploading `coverage/coverage-final.json` as an artifact.
-3. **`Fallow gate` (`gate`)**: Runs `pnpm fallow:ci` using the test coverage artifact.
+1. **`Lint, typecheck & format` (`static`)**: Runs `vp run check` and checks a frozen install for Linux ARM64 musl.
+2. **`Test with coverage` (`test`)**: Runs `vp run test:coverage` in parallel with static checks and uploads `coverage/coverage-final.json` as an artifact.
+3. **`Fallow gate` (`gate`)**: Runs `vp run fallow:ci` using the test coverage artifact.
 4. **`Fallow PR review` (`review`)**: Runs the authoritative changed-file Fallow audit and posts sticky PR review comments and Check Run annotations.
 
 Running static checks and tests concurrently minimizes total CI wall-clock time.
+
+`vp run check` runs Vite+ static checks and then runs Effect's compiler to enforce
+the language-service diagnostics configured in `tsconfig.json`.
+The development install also patches the workspace TypeScript SDK used by VS Code.
 
 ## Node.js runtime coverage
 

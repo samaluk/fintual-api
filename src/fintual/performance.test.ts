@@ -6,7 +6,7 @@ import { Duration, Effect, Fiber, Layer, Option, Redacted } from "effect"
 import { TestClock } from "effect/testing"
 import { http, HttpResponse, type PathParams } from "msw"
 import { setupServer } from "msw/node"
-import { afterAll, afterEach, beforeAll, describe, expect, onTestFinished } from "vitest"
+import { afterAll, afterEach, beforeAll, describe, expect, onTestFinished } from "vite-plus/test"
 
 import { Email2FAConfigService, FintualConfigService, type FintualConfig } from "../env.ts"
 import { getErrorMessage } from "../logging.ts"
