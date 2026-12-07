@@ -37,11 +37,11 @@ Do not routinely run typechecks, Fallow, formatting, linting, or the full test
 suite while working or before handing off a change. The Git hooks are the
 verification boundary:
 
-- `pre-commit` checks staged TypeScript with Oxfmt and Oxlint, applies safe
+- `pre-commit` checks staged TypeScript with Vite+, applies safe
   fixes, and re-stages the fixed files; it also runs a fast Fallow audit of the
   staged changes.
-- `pre-push` runs Oxfmt, Oxlint, TypeScript, tests with coverage, and the full
-  Fallow gate (`pnpm fallow:ci`).
+- `pre-push` runs `vp run check`, `vp run test:coverage`, and the full
+  Fallow gate (`vp run fallow:ci`).
 
 Only run an individual check outside the hooks when diagnosing a reported hook
 failure or when the user explicitly asks for it. Focused tests are still
@@ -61,15 +61,15 @@ surface in `docs/fallow.md`. Use it when:
   `pnpm exec fallow dead-code --trace <file>:<export>` or
   `pnpm exec fallow dead-code --trace-dependency <name>`, and confirm exact
   consumers with `pnpm exec fallow dead-code --type-aware --symbol-impact <file>:<export>`.
-- **Before committing or opening a PR** — run `pnpm fallow:audit` (changed-code
-  gate) or `pnpm fallow:ci` (full gate) when the hooks did not cover your
+- **Before committing or opening a PR** — run `vp run fallow:audit` (changed-code
+  gate) or `vp run fallow:ci` (full gate) when the hooks did not cover your
   change.
 - **Prioritizing refactors** — `pnpm exec fallow health --hotspots --targets`.
 - **Investigating a finding** — `pnpm exec fallow explain <issue-type>` and
   `pnpm exec fallow inspect --file <path>`.
 - **Checking architecture rules before editing** — `pnpm exec fallow guard <files>`.
 
-Use `pnpm fallow:ci` for the blocking full gate. Its explicit human format and
+Use `vp run fallow:ci` for the blocking full gate. Its explicit human format and
 the configured positive duplication threshold are required: combined JSON output
 and `dupes --fail-on-issues` alone can report findings but exit successfully.
 See `docs/fallow.md` for the verified native gate contract. For machine output,

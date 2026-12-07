@@ -51,13 +51,13 @@ jobs:
 
       - name: Generate canonical coverage
         if: steps.seen.outputs.cache-hit != 'true'
-        run: pnpm test:coverage
+        run: pnpm exec vp run test:coverage
 
       - name: Run canonical Fallow gate
         if: steps.seen.outputs.cache-hit != 'true'
         run: |
           test -f coverage/coverage-final.json
-          pnpm fallow:ci
+          pnpm exec vp run fallow:ci
         env:
           FALLOW_AUDIT_BASE: origin/main
 

@@ -4,7 +4,7 @@ import { it } from "@effect/vitest"
 import { Cause, Effect, Exit, Fiber, Option, Redacted } from "effect"
 import { TestClock } from "effect/testing"
 import type { SearchObject } from "imapflow"
-import { describe, expect } from "vitest"
+import { describe, expect } from "vite-plus/test"
 
 import { Email2FAConfigService, type Email2FAConfig } from "../env.ts"
 import {

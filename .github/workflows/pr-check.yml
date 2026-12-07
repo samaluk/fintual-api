@@ -39,14 +39,8 @@ jobs:
           runtime: node
           cache: true
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Typecheck
-        run: pnpm typecheck
-
-      - name: Format check
-        run: pnpm format:check
+      - name: Lint, typecheck & format
+        run: pnpm exec vp run check
 
       - name: Frozen install for Linux ARM64 musl
         shell: bash
@@ -79,7 +73,7 @@ jobs:
       # Generates coverage/coverage-final.json; both Fallow jobs consume it, so
       # tests must run before they start.
       - name: Test with coverage
-        run: pnpm test:coverage
+        run: pnpm exec vp run test:coverage
 
       # Shared with the two Fallow jobs below so they do not reinstall and
       # re-run the suite just to score the same evidence.
@@ -119,7 +113,7 @@ jobs:
       # Strict changed-file audit plus one combined full-repository scan.
       # Pre-push and the version-drift workflow use the same package script.
       - name: Fallow CI gate
-        run: pnpm fallow:ci
+        run: pnpm exec vp run fallow:ci
         env:
           FALLOW_AUDIT_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'origin/main' }}
 

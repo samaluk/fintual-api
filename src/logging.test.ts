@@ -1,6 +1,6 @@
 import { it as effectIt } from "@effect/vitest"
 import { Cause, Console, Effect, Schema } from "effect"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it } from "vite-plus/test"
 
 import { getErrorMessage, RedactingLogger, reportUnhandledFailure } from "./logging.ts"
 

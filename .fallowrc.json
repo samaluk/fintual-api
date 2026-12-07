@@ -75,6 +75,12 @@
         "patterns": [
           "src/*.ts"
         ]
+      },
+      {
+        "name": "tooling",
+        "patterns": [
+          "vite.config.ts"
+        ]
       }
     ],
     "rules": [
@@ -97,13 +103,16 @@
           "adapter-actual",
           "adapter-fintual"
         ]
+      },
+      {
+        "from": "tooling",
+        "allow": []
       }
     ],
     "coverage": {
       "requireAllFiles": true,
       "allowUnmatched": [
-        "bin/**",
-        "vitest.config.ts"
+        "bin/**"
       ]
     }
   },

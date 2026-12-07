@@ -3,7 +3,7 @@ import { Writable } from "node:stream"
 
 import { it } from "@effect/vitest"
 import { Cause, Console, Effect, Redacted, Result } from "effect"
-import { expect } from "vitest"
+import { expect } from "vite-plus/test"
 
 import { resolveRuntimeConfig, RuntimeConfigError, runtimeLayer, type Environment } from "./env.ts"
 

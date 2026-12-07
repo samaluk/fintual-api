@@ -16,15 +16,12 @@
 		"@interfere/landmines": "0.4.0",
 		"@types/mailparser": "3.9.0",
 		"@types/node": "26.6.11",
-		"@vitest/coverage-v8": "5.1.2",
+		"@vitest/coverage-v8": "catalog:",
 		"fallow": "3.53.0",
 		"fallow-type-aware": "3.53.0",
 		"msw": "3.0.9",
-		"oxfmt": "0.81.0",
-		"oxlint": "1.96.0",
-		"oxlint-tsgolint": "7.0.2009",
 		"typescript": "7.0.2",
-		"vitest": "5.1.2"
+		"vite-plus": "catalog:"
 	},
 	"dependencies": {
 		"@actual-app/api": "26.12.0",
@@ -34,16 +31,11 @@
 		"mailparser": "3.15.2"
 	},
 	"scripts": {
-		"test": "vitest run",
-		"test:coverage": "vitest run --coverage",
-		"typecheck": "tsc -p tsconfig.json",
-		"format": "oxfmt --write src",
-		"format:check": "oxfmt --check src",
-		"lint": "oxlint --deny-warnings --report-unused-disable-directives src",
-		"lint:fix": "oxlint --deny-warnings --fix src",
+		"check": "vp check src && effect-tsgo tsc -p tsconfig.json",
+		"test:coverage": "vp test run --coverage",
 		"fallow:audit": "fallow audit --coverage coverage/coverage-final.json",
 		"fallow:audit:staged": "fallow audit --staged --quiet",
-		"fallow:ci": "pnpm fallow:audit && fallow --format human --coverage coverage/coverage-final.json --fail-on-issues",
+		"fallow:ci": "vp run fallow:audit && fallow --format human --coverage coverage/coverage-final.json --fail-on-issues",
 		"dev": "RUN_MODE=once node src/main.ts",
 		"once": "RUN_MODE=once node src/main.ts",
 		"schedule": "RUN_MODE=schedule node src/main.ts",

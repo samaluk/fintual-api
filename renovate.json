@@ -3,7 +3,8 @@
 	"extends": [
 		"config:recommended",
 		":disableRateLimiting",
-		"helpers:pinGitHubActionDigests"
+		"helpers:pinGitHubActionDigests",
+		"group:vitePlus"
 	],
 	"rangeStrategy": "pin",
 	"minimumReleaseAge": "1 day",
