@@ -14,7 +14,7 @@
 		"@effect/tsgo": "0.76.0",
 		"@effect/vitest": "4.2.1",
 		"@interfere/landmines": "0.4.0",
-		"@types/mailparser": "3.9.0",
+		"@types/mailparser": "3.10.0",
 		"@types/node": "26.6.11",
 		"@vitest/coverage-v8": "catalog:",
 		"fallow": "3.54.0",
