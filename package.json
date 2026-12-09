@@ -1,6 +1,6 @@
 {
 	"name": "fintual-api",
-	"packageManager": "pnpm@12.26.0",
+	"packageManager": "pnpm@12.28.0",
 	"devEngines": {
 		"runtime": {
 			"name": "node",
