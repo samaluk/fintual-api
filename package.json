@@ -15,7 +15,7 @@
 		"@effect/vitest": "4.2.1",
 		"@interfere/landmines": "0.4.0",
 		"@types/mailparser": "3.10.0",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"@vitest/coverage-v8": "catalog:",
 		"fallow": "3.56.0",
 		"fallow-type-aware": "3.56.0",
