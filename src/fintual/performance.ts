@@ -435,23 +435,14 @@ function createSessionRequest(
 }
 
 class FintualHttpSession {
-  private readonly client: HttpClient.HttpClient
-  private readonly requestTimeout: Duration.Duration
+  readonly request
 
   constructor(client: HttpClient.HttpClient, requestTimeout: Duration.Duration) {
-    this.client = client
-    this.requestTimeout = requestTimeout
-  }
-
-  readonly request = Effect.fn("FintualHttpSession.request")(
-    { self: this },
-    function* (
-      this: FintualHttpSession,
+    this.request = Effect.fn("FintualHttpSession.request")(function* (
       path: string,
       init: SessionRequestOptions,
       stage: string,
     ): Effect.fn.Return<SessionResponse, FintualError> {
-      const client = this.client
       const requestWithBody = Effect.gen(function* () {
         const response = yield* client.execute(createSessionRequest(path, init)).pipe(
           Effect.mapError(
@@ -481,7 +472,7 @@ class FintualHttpSession {
 
       return yield* requestWithBody.pipe(
         Effect.timeoutOrElse({
-          duration: this.requestTimeout,
+          duration: requestTimeout,
           orElse: () =>
             Effect.fail(
               new HttpTransportFailure({
@@ -491,8 +482,8 @@ class FintualHttpSession {
             ),
         }),
       )
-    },
-  )
+    })
+  }
 }
 
 const writePerformanceSnapshot = Effect.fn("FintualPerformance.writeSnapshot")(function* (
