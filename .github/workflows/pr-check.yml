@@ -156,7 +156,7 @@ jobs:
       # from .fallowrc.json, including complete type-aware evidence, gate: all,
       # and semantic/near duplication. It renders each PR surface from one audit.
       - name: Fallow audit
-        uses: fallow-rs/fallow@78d3fa200bb9c467ab301581a550045875a4a0ce # v3.58.0
+        uses: fallow-rs/fallow@de9ea5b7d709b9c25975e5bc0e1ba9327a7ade24 # v3.59.0
         with:
           command: audit
           format: json
