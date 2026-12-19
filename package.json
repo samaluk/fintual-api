@@ -20,7 +20,7 @@
 		"fallow": "3.59.0",
 		"fallow-type-aware": "3.59.0",
 		"msw": "3.0.11",
-		"typescript": "7.0.2",
+		"typescript": "7.1.2",
 		"vite-plus": "catalog:"
 	},
 	"dependencies": {
