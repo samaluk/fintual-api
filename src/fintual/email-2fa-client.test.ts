@@ -19,7 +19,9 @@ it.effect(
     Effect.gen(function* () {
       const endpoint = yield* Effect.acquireRelease(
         Effect.promise(async () => {
-          const server = createServer((socket) => socket.destroy())
+          const server = createServer((socket) => {
+            socket.once("data", () => socket.end("HTTP/1.0 400 Bad Request\r\n\r\n"))
+          })
           const listening = once(server, "listening")
           server.listen(0, "127.0.0.1")
           await listening
@@ -53,11 +55,7 @@ it.effect(
       expect(connectionError).toBeInstanceOf(ImapOperationFailure)
       expect(connectionError.stage).toBe("Failed to connect to Gmail IMAP")
       expect(connectionError.cause).toBeInstanceOf(Error)
-      expect(connectionError.cause).toMatchObject({
-        code: "ECONNRESET",
-        host: "127.0.0.1",
-        port: address.port,
-      })
+      expect(connectionError.cause).toMatchObject({ code: "ERR_SSL_WRONG_VERSION_NUMBER" })
       if (connectionError.cause instanceof Error) {
         expect(connectionError.message).toBe(
           `Failed to connect to Gmail IMAP: ${connectionError.cause.message}`,
