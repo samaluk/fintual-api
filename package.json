@@ -11,14 +11,14 @@
 	"type": "module",
 	"devDependencies": {
 		"@actual-app/crdt": "3.1.4",
-		"@effect/tsgo": "0.78.0",
+		"@effect/tsgo": "0.78.3",
 		"@effect/vitest": "4.2.1",
 		"@interfere/landmines": "0.4.0",
 		"@types/mailparser": "3.10.0",
 		"@types/node": "26.6.12",
 		"@vitest/coverage-v8": "catalog:",
-		"fallow": "3.59.0",
-		"fallow-type-aware": "3.59.0",
+		"fallow": "3.59.1",
+		"fallow-type-aware": "3.59.1",
 		"msw": "3.0.12",
 		"typescript": "7.1.2",
 		"vite-plus": "catalog:"
@@ -27,8 +27,8 @@
 		"@actual-app/api": "26.12.0",
 		"@effect/platform-node": "4.2.1",
 		"effect": "4.2.1",
-		"imapflow": "2.15.0",
-		"mailparser": "3.15.5"
+		"imapflow": "2.15.1",
+		"mailparser": "3.15.6"
 	},
 	"scripts": {
 		"check": "vp check src && effect-tsgo tsc -p tsconfig.json",

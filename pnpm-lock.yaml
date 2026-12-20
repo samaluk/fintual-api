@@ -211,18 +211,18 @@ importers:
         specifier: 4.2.1
         version: 4.2.1
       imapflow:
-        specifier: 2.15.0
-        version: 2.15.0
+        specifier: 2.15.1
+        version: 2.15.1
       mailparser:
-        specifier: 3.15.5
-        version: 3.15.5
+        specifier: 3.15.6
+        version: 3.15.6
     devDependencies:
       '@actual-app/crdt':
         specifier: 3.1.4
         version: 3.1.4(patch_hash=435533a0529616296470580da3fd1445a800e67b685c40cab90b915ea3f64854)
       '@effect/tsgo':
-        specifier: 0.78.0
-        version: 0.78.0
+        specifier: 0.78.3
+        version: 0.78.3
       '@effect/vitest':
         specifier: 4.2.1
         version: 4.2.1(effect@4.2.1)(vitest@5.1.2)
@@ -239,11 +239,11 @@ importers:
         specifier: 'catalog:'
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
       fallow:
-        specifier: 3.59.0
-        version: 3.59.0
+        specifier: 3.59.1
+        version: 3.59.1
       fallow-type-aware:
-        specifier: 3.59.0
-        version: 3.59.0
+        specifier: 3.59.1
+        version: 3.59.1
       msw:
         specifier: 3.0.12
         version: 3.0.12(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(typescript@7.1.2))(typescript@7.1.2)
@@ -338,43 +338,43 @@ packages:
       effect: ^4.2.1
       redis: '>=5.1.0 <7.0.0'
 
-  '@effect/tsgo-darwin-arm64@0.78.0':
-    resolution: {integrity: sha512-hsyULCq2S5DM6FGiEKFkqFBzHlLctmejfoI+BgSKIlUwkcWTx56E1J0wzxmD1SA9JfVYVeJh+LpM6UnBGUiU/A==}
+  '@effect/tsgo-darwin-arm64@0.78.3':
+    resolution: {integrity: sha512-DkJ3DN0pSgim9yV7Zag62+mZxK7EhCdvUP/cIUk0nG8xKLjjBF2CYMFS4oURh4pPKLEHUqEIhg5fc/sbGYAHEQ==}
     cpu: [arm64]
     os: [darwin]
 
-  '@effect/tsgo-darwin-x64@0.78.0':
-    resolution: {integrity: sha512-GN+iL/DV5Y9kWaVcV16SxgF+rR2ghxBbXN1vBetm8sulIx/9ES+rFaK/0Ot58IkYM1FRw7ySdlfACIL2/bGyQA==}
+  '@effect/tsgo-darwin-x64@0.78.3':
+    resolution: {integrity: sha512-E25Wn6YRzy6EQ+CsbqWxamFxvkif2JCVYAAG7u6/JMYmkg4LtMAF4uc6N9B81OQzTG0sGaWKkHK8ysVNJ8HLtA==}
     cpu: [x64]
     os: [darwin]
 
-  '@effect/tsgo-linux-arm64@0.78.0':
-    resolution: {integrity: sha512-+li742yJIryPvsPoo9my/RGmbB4eDmIzJVqbZVFTHdkuu4HFwxZEa43j/QpjG0m2PvwVQDkOB3VgZxJUDr+n1w==}
+  '@effect/tsgo-linux-arm64@0.78.3':
+    resolution: {integrity: sha512-H6BIk4ab+34OUHSmvX9GhOkbb1UOdV0EGskvgcm7TGqW6s/luNis7w6ZCB3R6BKpIvqmdvCeikq1ypXv85ho5w==}
     cpu: [arm64]
     os: [linux]
 
-  '@effect/tsgo-linux-arm@0.78.0':
-    resolution: {integrity: sha512-9QfBQJFfCb7EFDV+hk3ifW4MzTJA1chiu1eB2/fXTAx9fbpKo5SLW6pqRQyGBdelspqdlnU2B+olASBqVSaCHQ==}
+  '@effect/tsgo-linux-arm@0.78.3':
+    resolution: {integrity: sha512-2JJJgw71OVmkLXG0uCAOJ5lNu5uZXE6Ree8OFie1AM7vl7NWw3HSdnRkrS4inwI6SXj7KJnAyFUvQ5afeuoEiA==}
     cpu: [arm]
     os: [linux]
 
-  '@effect/tsgo-linux-x64@0.78.0':
-    resolution: {integrity: sha512-KUZuy8wkP7+dWmZDt352kS+OkBDXSvFFkA8LkzvyXZ+Gr1FW5CgmC4try+qlQqLE7gL+ALBIS/FLYMZO079x3g==}
+  '@effect/tsgo-linux-x64@0.78.3':
+    resolution: {integrity: sha512-n5praFmPDD28pLgJL8pIqmVpbf4ngmX3r6Ao49ObkHlimUfm+xELlg49icRSL+vPvsQMyeAXykubW/KAcfjjXA==}
     cpu: [x64]
     os: [linux]
 
-  '@effect/tsgo-win32-arm64@0.78.0':
-    resolution: {integrity: sha512-Tx72eHZeZyUbb7VAWXBCAfjEWlWs/ElliUmAeCXFCzsh6GmbfNQyKmshAAD73lcy9JSLx4enf3RqIUWDP5LyFA==}
+  '@effect/tsgo-win32-arm64@0.78.3':
+    resolution: {integrity: sha512-Al/jAbeU9UCL/f2+FTSc67stC5b3VUOzyxNq4ynuZGG2ubl4C6SN4GNUDwUj1uQDcykjfqTWd17nHigTP/OG+Q==}
     cpu: [arm64]
     os: [win32]
 
-  '@effect/tsgo-win32-x64@0.78.0':
-    resolution: {integrity: sha512-DHK6Howbhu+x6y8S6NA6mPah7bKCoNwfSoYVazQfLH/qwE8XGB6P4Xyupax8gR3MYjitM1+lkrGwtCW7cqJEzw==}
+  '@effect/tsgo-win32-x64@0.78.3':
+    resolution: {integrity: sha512-vYplNcp02nTbCH1yLbyJxGKJxsHzjjb6pnfeyKLo+58yRXTxf/o1EgWn5KG4qUFNpPOo4zlUaVq1Z+s/N9xagA==}
     cpu: [x64]
     os: [win32]
 
-  '@effect/tsgo@0.78.0':
-    resolution: {integrity: sha512-GuUyBmwZoyxvcdW7QRQWM0d1PJ4+UXQfwA3+E69J1TTP1MWS4/cfCD20B+i39l9J6wiDRX8JLOQJMQ2NmN1fug==}
+  '@effect/tsgo@0.78.3':
+    resolution: {integrity: sha512-SUC/rqHK/rXIHNm7ogQ0d18M6yLwo/7ZZFfq8NS3cmkSaD+j11m3eBQCRbbTbydAjKQ1wLk4Zna+Tl8Kkl7CpA==}
     hasBin: true
 
   '@effect/vitest@4.2.1':
@@ -392,47 +392,47 @@ packages:
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
-  '@fallow-cli/darwin-arm64@3.59.0':
-    resolution: {integrity: sha512-QwWVKNKhsjPCSCSY7GuVuldT8sfClEhyWD2azAubhH2YORl3ytpBf1gw61YmgcOYzyDAv8XtAtR9CXqaI/oPqg==}
+  '@fallow-cli/darwin-arm64@3.59.1':
+    resolution: {integrity: sha512-LZQbKcyifqFCsJQztkI4YVZ5ULl7d/UcuEpBIZTWMbrhimHiN0H0yrX+sKN6gdeD7yN6v+ZC/GKb4UjjiIV/PA==}
     cpu: [arm64]
     os: [darwin]
 
-  '@fallow-cli/darwin-x64@3.59.0':
-    resolution: {integrity: sha512-9Q1b/RPaVYT2qt5D+Pdpev1i3woVxBdMTjvCSP2qshLVfLPgHTqVZBsNbkk0HP7Os/GQBDAUyn+MuToESsruWA==}
+  '@fallow-cli/darwin-x64@3.59.1':
+    resolution: {integrity: sha512-62YDH9gKfIXfwwl0T4VhBRZAjL3MuRI1xbLRPHDNdFddCbFQ+6vdvyMwWdNSYzqi/8pwl8DEQKK8qNmfPzYYUA==}
     cpu: [x64]
     os: [darwin]
 
-  '@fallow-cli/linux-arm64-gnu@3.59.0':
-    resolution: {integrity: sha512-PQVtofzg3gjodTl1AcmMzb1LpfqE1Npk8B66Z+7ksFwHwnczUUEr1bUbTW6a+9woCvfZQnX2oA2zFLkFo5tQJw==}
+  '@fallow-cli/linux-arm64-gnu@3.59.1':
+    resolution: {integrity: sha512-p/HcdnoYCSxPZ9JAQRsiOoy/txHGpTEoAo+M6QM03zTS7hO7BDJCdtNaoO7oOvDFZpHGHRvQP7gNQiRBLa5cCQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@fallow-cli/linux-arm64-musl@3.59.0':
-    resolution: {integrity: sha512-dOdjLdVWsKi1dMdNIHkZzfOyASYnXXNqhbFRpiAhST0Y5PTyiyN2nCKto4ks+CCEqyVCeUQ86Rgzga9ihXHGIA==}
+  '@fallow-cli/linux-arm64-musl@3.59.1':
+    resolution: {integrity: sha512-RnjSQJm2uOcLIfy1cH8B6kRnf7iueJpNyCuQgjuzEMX2ehBaXDvAoqT9OpcJFztku1KZdnHeJiYa9QXYbSko3Q==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@fallow-cli/linux-x64-gnu@3.59.0':
-    resolution: {integrity: sha512-s5ip+o5m3CFjckjUWxk2fzeAAr4EMeIiLIQctytkMzSXAYImW5kh6bMkOZBf/ap1mRsxpwQMsbqgN7gX/XwTjw==}
+  '@fallow-cli/linux-x64-gnu@3.59.1':
+    resolution: {integrity: sha512-73xaHjo9J0nOGQZUqLiGhxmdFkpLMF5o/m4aVIUjo3Uz9uevvrT+GGBOKLhUVoTYQPKPLxwaTGuO+INnyLJLjA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@fallow-cli/linux-x64-musl@3.59.0':
-    resolution: {integrity: sha512-k0gPLJcC5wHJDgtPhseRowSelYyV0uSMadiTtF+cfpgIUTOwcNC3a579xxVxw5tUXHChlFPDLjRCKLE3WEZKGg==}
+  '@fallow-cli/linux-x64-musl@3.59.1':
+    resolution: {integrity: sha512-rESp6aD+N//npfYPwHf2hs5M5rO/lWVzXP8/pNfLzrjxn/PNGFUJ1J7BwjbmUBCfSevx71xQXkvvu+ruA9A4Yw==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@fallow-cli/win32-arm64-msvc@3.59.0':
-    resolution: {integrity: sha512-JlTIneu944DLsid6iOHLy77ZSQL9lX8tVD+kmDkR41hwU9TwleGab8Em5CF36RnLs9jHjIGngYYz3oteFLGGsw==}
+  '@fallow-cli/win32-arm64-msvc@3.59.1':
+    resolution: {integrity: sha512-BNqkmMZMs/Kvqex11rLG1z3nZHzYnf4fMUbazXder65eYjwnnfOKyIUhF1nEcXkiY1UMhoGUBM60J3SIDjIvfg==}
     cpu: [arm64]
     os: [win32]
 
-  '@fallow-cli/win32-x64-msvc@3.59.0':
-    resolution: {integrity: sha512-PQ+hdUqmktmKrM9mvD73gRfdl14zpzTjUh2ffd+mIqQQgRPIj94SOYh7YC3OwM7yZyOFkqrWR9623Gh5dBlS4A==}
+  '@fallow-cli/win32-x64-msvc@3.59.1':
+    resolution: {integrity: sha512-F+ZPl1wdSDRx2kRnTi+0U0jwUHDihmeITSfmhQzczpqB8XD2K8iZhaMaLXm4B76MQyUmxsiBKv7nMwhjZhphVw==}
     cpu: [x64]
     os: [win32]
 
@@ -1473,8 +1473,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@zone-eu/mailsplit@5.4.31':
-    resolution: {integrity: sha512-P031SeyobwXE/aZf1f/hN9RZm/t8ZSibCUYA7Us6Fory4b1p5HxNEA08YcfTynkPnvJ3nFjMFguwSp30TXc4Tw==}
+  '@zone-eu/mailsplit@5.4.32':
+    resolution: {integrity: sha512-rgc7rw0RKULHxjPA5Y6wObazknb9vWAPmx2+wkF5WiDcQ8NIQHLcLyJ0lNYL4NeSiAc8LRngrJougu4T5BneFg==}
     engines: {node: '>=20.0.0'}
 
   absurd-sql@0.0.54:
@@ -1624,8 +1624,8 @@ packages:
     resolution: {integrity: sha512-KfYbmpRm0VbLjEvVa9yGwCi9GI34xvi7A/HXYWQO65CSD2u3MczUJSuwXKFIxlGsgBQizV9q5J9NHj4VG0n+pA==}
     engines: {node: '>=12.0.0'}
 
-  fallow-type-aware@3.59.0:
-    resolution: {integrity: sha512-ADP/R2qVOqeyXOo2/zVYAIiTX9qtLV1OCh+GO/vep42Nf1E0os2xmp5Y0IsvtLQ3I6ft9ll6L0ml+VnjDLzv+A==}
+  fallow-type-aware@3.59.1:
+    resolution: {integrity: sha512-sIQOwAGBeQzMqnSYT3eJmUGWoB+HsxddIb2d+s5RRlj/3H2/Ijoqf6Lx7I3XuE95MlFQZJ7K6ow7Q7w6ScN9Eg==}
     engines: {node: '>=20'}
     hasBin: true
     peerDependencies:
@@ -1634,8 +1634,8 @@ packages:
       tsrs:
         optional: true
 
-  fallow@3.59.0:
-    resolution: {integrity: sha512-bg3yOaE84YSopT3zHvxwQposeGoN6qBxcynF1PCe7/OO0ercmIh0XfRlR4JVMbSdpkt8lxkwqLhrx2Ems9lFBA==}
+  fallow@3.59.1:
+    resolution: {integrity: sha512-po48Xrru/meG1jZFNlvGBYrB4pSbcgSo07cLX1UgyGWW3OM3UoyVVgjRBBiCHMKnc+eKCSmhUYkGJC6JHOcn8Q==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1702,8 +1702,8 @@ packages:
     resolution: {integrity: sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==}
     engines: {node: '>=0.10.0'}
 
-  imapflow@2.15.0:
-    resolution: {integrity: sha512-2JTBKRhPK77sMKPPnze+NYRX9LdxrfMdfSJll+1/0LY/dyTGkHCYxxasPmP4icYz51ABRkEZwvJE2J1gY56cZw==}
+  imapflow@2.15.1:
+    resolution: {integrity: sha512-MBhov2rNDErNdi6WuJyrBdEXD8ki8VeuTjGlQrX3Ly8qnY5urTZmaVbiahXKpSzT782tRnNKhTwTxRV/+yeBVA==}
     engines: {node: '>=20.0.0'}
 
   ip-address@10.2.0:
@@ -1811,8 +1811,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  linkify-it@6.1.1:
-    resolution: {integrity: sha512-4B7ffcyxUpKrsCI6Ddj7Mi2t/qFEJ19jlm6NGczifhnKjEaxYdQuasT3XVUrzuL9vwP4GBP+Vjuz5iPew/ftsg==}
+  linkify-it@6.1.2:
+    resolution: {integrity: sha512-cSnsAHdN6l53Dnq8OWZhivjOtShE/c39QDt891RYmA8KLN9Wt8szHE63V8Z7b2tTADnFnp5/i/Y07DHRzEUnTQ==}
 
   lru-cache@11.5.3:
     resolution: {integrity: sha512-U4N8FgzmWxc8k1VH8Kr6lQg18U7Fjvby6wXHVRX/ZZ7IwWbRMgrRbP0Wrb5q5NVinryp4SQampHKdvtecItxUg==}
@@ -1828,8 +1828,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  mailparser@3.15.5:
-    resolution: {integrity: sha512-tOLMRilW4zoUc/qB2POK2j8uYSwvhLZ9DUMvcxCAFYSb9iQkXrxvYZns0LST4TPjoIb++sl7qfcypn6srNm3DQ==}
+  mailparser@3.15.6:
+    resolution: {integrity: sha512-9cHZQF+MSB/5oFAxvXcsYbrUgW7MXUFaTk+RNecTXK3UawvOHdVojBbHvrfJn8Dj47VknOXC4OxiciS70qs5OQ==}
     engines: {node: '>=20.0.0'}
 
   minimist@1.2.8:
@@ -2018,8 +2018,8 @@ packages:
     version: 26.15.1
     hasBin: true
 
-  nodemailer@10.6.7:
-    resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
+  nodemailer@10.6.8:
+    resolution: {integrity: sha512-Z4WeCSM29G73P3h4ootS2M78AmFIqj5Th4mPT4oiJCZQr+UARQjS41qrqVGvdnt6roD341TXliqT0tuqD1Gg1A==}
     engines: {node: '>=20.0.0'}
 
   obug@3.0.0:
@@ -2504,36 +2504,36 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@effect/tsgo-darwin-arm64@0.78.0':
+  '@effect/tsgo-darwin-arm64@0.78.3':
     optional: true
 
-  '@effect/tsgo-darwin-x64@0.78.0':
+  '@effect/tsgo-darwin-x64@0.78.3':
     optional: true
 
-  '@effect/tsgo-linux-arm64@0.78.0':
+  '@effect/tsgo-linux-arm64@0.78.3':
     optional: true
 
-  '@effect/tsgo-linux-arm@0.78.0':
+  '@effect/tsgo-linux-arm@0.78.3':
     optional: true
 
-  '@effect/tsgo-linux-x64@0.78.0':
+  '@effect/tsgo-linux-x64@0.78.3':
     optional: true
 
-  '@effect/tsgo-win32-arm64@0.78.0':
+  '@effect/tsgo-win32-arm64@0.78.3':
     optional: true
 
-  '@effect/tsgo-win32-x64@0.78.0':
+  '@effect/tsgo-win32-x64@0.78.3':
     optional: true
 
-  '@effect/tsgo@0.78.0':
+  '@effect/tsgo@0.78.3':
     optionalDependencies:
-      '@effect/tsgo-darwin-arm64': 0.78.0
-      '@effect/tsgo-darwin-x64': 0.78.0
-      '@effect/tsgo-linux-arm': 0.78.0
-      '@effect/tsgo-linux-arm64': 0.78.0
-      '@effect/tsgo-linux-x64': 0.78.0
-      '@effect/tsgo-win32-arm64': 0.78.0
-      '@effect/tsgo-win32-x64': 0.78.0
+      '@effect/tsgo-darwin-arm64': 0.78.3
+      '@effect/tsgo-darwin-x64': 0.78.3
+      '@effect/tsgo-linux-arm': 0.78.3
+      '@effect/tsgo-linux-arm64': 0.78.3
+      '@effect/tsgo-linux-x64': 0.78.3
+      '@effect/tsgo-win32-arm64': 0.78.3
+      '@effect/tsgo-win32-x64': 0.78.3
 
   '@effect/vitest@4.2.1(effect@4.2.1)(vitest@5.1.2)':
     dependencies:
@@ -2556,28 +2556,28 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fallow-cli/darwin-arm64@3.59.0':
+  '@fallow-cli/darwin-arm64@3.59.1':
     optional: true
 
-  '@fallow-cli/darwin-x64@3.59.0':
+  '@fallow-cli/darwin-x64@3.59.1':
     optional: true
 
-  '@fallow-cli/linux-arm64-gnu@3.59.0':
+  '@fallow-cli/linux-arm64-gnu@3.59.1':
     optional: true
 
-  '@fallow-cli/linux-arm64-musl@3.59.0':
+  '@fallow-cli/linux-arm64-musl@3.59.1':
     optional: true
 
-  '@fallow-cli/linux-x64-gnu@3.59.0':
+  '@fallow-cli/linux-x64-gnu@3.59.1':
     optional: true
 
-  '@fallow-cli/linux-x64-musl@3.59.0':
+  '@fallow-cli/linux-x64-musl@3.59.1':
     optional: true
 
-  '@fallow-cli/win32-arm64-msvc@3.59.0':
+  '@fallow-cli/win32-arm64-msvc@3.59.1':
     optional: true
 
-  '@fallow-cli/win32-x64-msvc@3.59.0':
+  '@fallow-cli/win32-x64-msvc@3.59.1':
     optional: true
 
   '@inquirer/ansi@2.1.1': {}
@@ -2933,7 +2933,7 @@ snapshots:
 
   '@types/mailparser@3.10.0':
     dependencies:
-      mailparser: 3.15.5
+      mailparser: 3.15.6
 
   '@types/ms@2.1.0': {}
 
@@ -3226,7 +3226,7 @@ snapshots:
   '@yuku-toolchain/win32-x64@0.30.1':
     optional: true
 
-  '@zone-eu/mailsplit@5.4.31':
+  '@zone-eu/mailsplit@5.4.32':
     dependencies:
       libbase64: 1.4.1
       libmime: 5.6.5
@@ -3342,22 +3342,22 @@ snapshots:
 
   expect-type@1.4.0: {}
 
-  fallow-type-aware@3.59.0:
+  fallow-type-aware@3.59.1:
     dependencies:
       typescript: 7.0.2
 
-  fallow@3.59.0:
+  fallow@3.59.1:
     dependencies:
       detect-libc: 2.1.2
     optionalDependencies:
-      '@fallow-cli/darwin-arm64': 3.59.0
-      '@fallow-cli/darwin-x64': 3.59.0
-      '@fallow-cli/linux-arm64-gnu': 3.59.0
-      '@fallow-cli/linux-arm64-musl': 3.59.0
-      '@fallow-cli/linux-x64-gnu': 3.59.0
-      '@fallow-cli/linux-x64-musl': 3.59.0
-      '@fallow-cli/win32-arm64-msvc': 3.59.0
-      '@fallow-cli/win32-x64-msvc': 3.59.0
+      '@fallow-cli/darwin-arm64': 3.59.1
+      '@fallow-cli/darwin-x64': 3.59.1
+      '@fallow-cli/linux-arm64-gnu': 3.59.1
+      '@fallow-cli/linux-arm64-musl': 3.59.1
+      '@fallow-cli/linux-x64-gnu': 3.59.1
+      '@fallow-cli/linux-x64-musl': 3.59.1
+      '@fallow-cli/win32-arm64-msvc': 3.59.1
+      '@fallow-cli/win32-x64-msvc': 3.59.1
 
   fast-string-truncated-width@3.0.3: {}
 
@@ -3424,9 +3424,9 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  imapflow@2.15.0:
+  imapflow@2.15.1:
     dependencies:
-      '@zone-eu/mailsplit': 5.4.31
+      '@zone-eu/mailsplit': 5.4.32
       encoding-japanese: 2.5.0
       iconv-lite: 0.7.3
       libbase64: 1.4.1
@@ -3507,7 +3507,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  linkify-it@6.1.1:
+  linkify-it@6.1.2:
     dependencies:
       uc.micro: 3.0.0
 
@@ -3525,15 +3525,15 @@ snapshots:
       '@babel/types': 7.29.8
       source-map-js: 1.2.1
 
-  mailparser@3.15.5:
+  mailparser@3.15.6:
     dependencies:
-      '@zone-eu/mailsplit': 5.4.31
+      '@zone-eu/mailsplit': 5.4.32
       he: 1.2.0
       html-to-text: 10.0.1
       htmlparser2: 10.1.0
       libmime: 5.6.5
-      linkify-it: 6.1.1
-      nodemailer: 10.6.7
+      linkify-it: 6.1.2
+      nodemailer: 10.6.8
       punycode.js: 2.3.1
       tlds: 1.261.0
 
@@ -3581,7 +3581,7 @@ snapshots:
 
   node@runtime:26.15.1: {}
 
-  nodemailer@10.6.7: {}
+  nodemailer@10.6.8: {}
 
   obug@3.0.0: {}
 
