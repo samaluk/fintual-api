@@ -227,8 +227,8 @@ importers:
         specifier: 4.2.1
         version: 4.2.1(effect@4.2.1)(vitest@5.1.2)
       '@interfere/landmines':
-        specifier: 0.4.0
-        version: 0.4.0(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(typescript@7.1.2))(typescript@7.1.2))(typescript@7.1.2)))
+        specifier: 0.5.0
+        version: 0.5.0(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(typescript@7.1.2))(typescript@7.1.2))(typescript@7.1.2)))
       '@types/mailparser':
         specifier: 3.10.0
         version: 3.10.0
@@ -471,8 +471,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@interfere/landmines@0.4.0':
-    resolution: {integrity: sha512-/ylJn+5umWpQvnDJYtYQRq4ul1p3LevAf02r74tx0VBYJky61AQvfAjST6HVNXVWrMLg+PIKvg+fm0946GqfHg==}
+  '@interfere/landmines@0.5.0':
+    resolution: {integrity: sha512-amb9y7vgex3YGRqYlVTtaUWFTNf8tc1m9CXwTxvHxhTqNWbT9QDAeMMzZcsNjFOnZYHVjz7hlXhv8cujGd+qlQ==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
       oxlint: '>=1.81.0'
@@ -2608,7 +2608,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@interfere/landmines@0.4.0(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(typescript@7.1.2))(typescript@7.1.2))(typescript@7.1.2)))':
+  '@interfere/landmines@0.5.0(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(msw@3.0.13(@types/node@26.6.12)(@voidzero-dev/vite-plus-core@8.4.4001(@types/node@26.6.12)(typescript@7.1.2))(typescript@7.1.2))(typescript@7.1.2)))':
     dependencies:
       '@babel/parser': 8.0.4
       '@babel/types': 8.0.4
