@@ -214,8 +214,8 @@ importers:
         specifier: 2.15.1
         version: 2.15.1
       mailparser:
-        specifier: 3.15.7
-        version: 3.15.7
+        specifier: 3.15.8
+        version: 3.15.8
     devDependencies:
       '@actual-app/crdt':
         specifier: 3.1.4
@@ -1828,8 +1828,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  mailparser@3.15.7:
-    resolution: {integrity: sha512-qWU/h9NAMTICSW5RICE+tRNUrCwJOW8PzdJiGJcK8otaP8KEQGxZN4ZNcAjZChyO2ZdZY4wWJBaHgFUxJmXW3g==}
+  mailparser@3.15.8:
+    resolution: {integrity: sha512-prAAk7b+jgLa101SPJlEXvydpDWOg5Yg+j2zOLI3fS1wK12pnj6veFJXbI9H4u4C4Bd1WrMveeiWynPDgFdTXA==}
     engines: {node: '>=20.0.0'}
 
   minimist@1.2.8:
@@ -2018,8 +2018,8 @@ packages:
     version: 26.15.1
     hasBin: true
 
-  nodemailer@10.6.10:
-    resolution: {integrity: sha512-/KBL4vgOhNpd+PHMs/OgZlRE/wcuMi1yQGqL4vewNNqmDxmnHF4QIx7fTdNEOsTpF/HWQPFVvuekno2YQNfA2Q==}
+  nodemailer@11.0.1:
+    resolution: {integrity: sha512-y6nTNqy3A8LtVfaRECogaX7A/9fVw1pWmLbfGpWIjVbb1GKIkIS4AtZNKgzNfPeriK5CpP6f1pprnmq/ry32Bw==}
     engines: {node: '>=20.0.0'}
 
   obug@3.0.0:
@@ -2933,7 +2933,7 @@ snapshots:
 
   '@types/mailparser@3.10.0':
     dependencies:
-      mailparser: 3.15.7
+      mailparser: 3.15.8
 
   '@types/ms@2.1.0': {}
 
@@ -3525,7 +3525,7 @@ snapshots:
       '@babel/types': 7.29.8
       source-map-js: 1.2.1
 
-  mailparser@3.15.7:
+  mailparser@3.15.8:
     dependencies:
       '@zone-eu/mailsplit': 5.4.32
       he: 1.2.0
@@ -3533,7 +3533,7 @@ snapshots:
       htmlparser2: 10.1.0
       libmime: 5.6.5
       linkify-it: 6.1.2
-      nodemailer: 10.6.10
+      nodemailer: 11.0.1
       punycode.js: 2.3.1
       tlds: 1.261.0
 
@@ -3581,7 +3581,7 @@ snapshots:
 
   node@runtime:26.15.1: {}
 
-  nodemailer@10.6.10: {}
+  nodemailer@11.0.1: {}
 
   obug@3.0.0: {}
 
