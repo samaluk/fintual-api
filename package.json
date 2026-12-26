@@ -35,7 +35,7 @@
 		"test:coverage": "vp test run --coverage",
 		"fallow:audit": "fallow audit --coverage coverage/coverage-final.json",
 		"fallow:audit:staged": "fallow audit --staged --quiet",
-		"fallow:ci": "vp run fallow:audit && fallow --format human --coverage coverage/coverage-final.json --fail-on-issues",
+		"fallow:ci": "vp run fallow:audit && FALLOW_COVERAGE=coverage/coverage-final.json fallow --format human --fail-on-findings && fallow duplication --near --format json --quiet --no-fragments | node bin/check-fallow-near-clones.mjs",
 		"dev": "RUN_MODE=once node src/main.ts",
 		"once": "RUN_MODE=once node src/main.ts",
 		"schedule": "RUN_MODE=schedule node src/main.ts",

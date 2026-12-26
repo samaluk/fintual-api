@@ -2,35 +2,30 @@
 
 Fallow is a strict zero-debt gate: every unignored finding blocks delivery.
 There are no identity or regression baselines. `.fallowrc.json` owns analysis
-policy; `package.json` owns the exact CLI version and the three project commands.
-The CLI and type-aware companion are pinned to **3.46.0**. Use the installed
-binary through `pnpm exec fallow`. Setup follows the
+policy. `package.json` owns the exact CLI version and the three project commands.
+The CLI and type-aware companion are pinned to the same version. Use the
+installed binary through `pnpm exec fallow`. Setup follows the
 [official Fallow documentation](https://docs.fallow.tools).
 
 ## Gate and hooks
 
-`vp run fallow:ci` runs two native commands:
+`vp run fallow:ci` runs three checks.
 
 1. `fallow audit --coverage coverage/coverage-final.json` checks changed files
-   with the configured `audit.gate: all` policy.
-2. `fallow --format human --coverage coverage/coverage-final.json --fail-on-issues`
-   checks dead code, duplication, and health across the whole repository.
+   with `audit.gate: all` and `audit.failOnFindings: true`, including warnings
+   that count toward the audit verdict.
+2. `FALLOW_COVERAGE=coverage/coverage-final.json fallow --format human --fail-on-findings`
+   checks dead code, architecture, duplication, and health across the repository.
+   It requires complete type-aware evidence and blocks findings in every output format.
+3. `fallow duplication --near --format json --quiet --no-fragments` feeds the
+   native report to `bin/check-fallow-near-clones.mjs`. Fallow v4 treats near
+   clones as advisory and excludes them from its native duplication gate. The
+   checker fails on near clones or an invalid report.
 
-The combined run now preserves complete type-aware evidence, including failure
-on a missing configured tsconfig. The former standalone composition is no longer
-needed for that protection. See the current
-[negative-test evidence](fallow-zero-debt-proof.md).
-
-Two upstream behaviors need explicit settings:
-
-- **Keep `--format human` on the full gate.** Combined JSON and other machine
-  renderers can exit successfully despite findings, even with `--fail-on-issues`.
-  JSON remains useful for inspection and the official Action's verdict handling.
-- **Keep `duplicates.threshold: 5e-324`.** `dupes --fail-on-issues` does not reject
-  clones, and a zero threshold disables its native gate. The smallest positive
-  f64 rejects any measurable duplication, without percentage headroom. Reviewed
-  `ignoredClones` are removed before the percentage is computed. This narrow
-  workaround is recorded in the proof and Frog friction log.
+The configuration retains the `duplication.threshold` of `5e-324`. Reviewed
+`ignoredClones` are removed before Fallow computes the percentage. The
+[v3 gate proof](fallow-zero-debt-proof.md) records why the original gate needed
+the positive floor and human output.
 
 `hk.pkl` remains the only hook manager. Pre-commit formats and lints staged
 TypeScript, re-stages safe fixes, and runs
@@ -55,17 +50,15 @@ against the upstream or remote default. CI pins the base explicitly.
 - Dead code, dependency placement, unresolved imports, duplicate exports,
   circular dependencies, re-export cycles, architecture boundaries, entry-file
   exports, private type leaks, and stale suppressions.
-- Type-aware analysis of `tsconfig.json`, with completeness required.
-- Semantic and near duplication at two occurrences, eight lines, and 60 tokens.
+- Type-aware analysis of `tsconfig.fallow.json`, with completeness required.
+- Loose matching with v3 semantic normalization, plus near-duplicate detection
+  at two occurrences, eight lines, and 60 tokens.
   Two reviewed fingerprint/count exceptions cover distinct tagged-error
-  declaration sequences in the Actual and Fintual adapters. The obsolete four
-  keys from the previous analyzer were replaced after reviewing current output.
-  Keep `dup:d04af01f:2` (Actual error declarations) and `dup:c79a6501:2`
-  (Fintual error declarations): their nominal tags, payloads, and retry semantics
-  are separate adapter contracts, not shared behavior. A declaration factory
-  would hide those differences without removing duplicated domain logic. Exact
-  fingerprints and occurrence counts keep changes reviewable without a blanket
-  ignore.
+  declaration sequences in the Actual and Fintual adapters. Keep
+  `dup:daab9adad04af01f:2` (Actual error declarations) and `dup:ab4329d1c79a6501:2`
+  (Fintual error declarations). Their nominal tags, payloads, and retry semantics
+  define distinct adapter contracts. The fingerprints and occurrence counts
+  limit each exception to its reviewed declaration group.
 - Health limits: cyclomatic 13, cognitive 15, CRAP 30, and unit size 60.
   Real Istanbul coverage feeds CRAP scoring.
 - Architecture boundary coverage for every analyzed source file.
@@ -90,7 +83,7 @@ its matching type-aware companion automatically from `.fallowrc.json`. Gate,
 semantic/near duplication, and type-aware policy also come from that config.
 The immutable Action release pin must stay aligned with the package; Renovate
 groups their updates. The agent skill symlink under `.agents/skills/fallow`
-always reads the installed package's guidance. Run `pnpm exec fallow agent status`
+always reads the installed package's guidance. Run `pnpm exec fallow setup agent status`
 after upgrades. The existing pointer can be reported as foreign because the
 package's skill lacks the installer's managed marker; that is not a stale skill. Keep the symlink rather
 than replacing it with a copied skill or overwriting unrelated agent setup.
@@ -143,26 +136,24 @@ and exceptions represent usage the analyzer cannot infer:
 Use native commands instead of maintaining package aliases for each operation:
 
 ```bash
-pnpm exec fallow config
-pnpm exec fallow recommend
-pnpm exec fallow type-aware status
+pnpm exec fallow config show
+pnpm exec fallow setup recommend
+pnpm exec fallow setup type-aware status
 pnpm exec fallow dead-code --trace src/env.ts:SomeExport
 pnpm exec fallow dead-code --type-aware --symbol-impact src/env.ts:SomeExport
 pnpm exec fallow dead-code --trace-dependency <name>
-pnpm exec fallow dupes --trace src/file.ts:<line>
-pnpm exec fallow health --hotspots --targets --ownership
+pnpm exec fallow duplication --trace src/file.ts:<line>
+pnpm exec fallow health --hotspots --targets --ownership --no-findings-gate
 pnpm exec fallow guard <files>
-pnpm exec fallow suppressions
+pnpm exec fallow project suppressions
 pnpm exec fallow explain unused-export
 pnpm exec fallow fix --dry-run
 ```
 
-In 3.44.0, `fallow config` already emits the resolved policy as JSON;
-`fallow config --resolved` is not a supported flag. Capture `config` before and
-after setup changes and compare the output to ensure policy has not weakened.
+Capture `fallow config show --format json --quiet` before and after setup
+changes and compare the resolved policy.
 
 Trace exact consumers before deleting code or dependencies. Partial semantic
 evidence is not deletion proof. For machine inspection, follow the installed
-skill's JSON guidance and inspect findings as well as status; do not replace
-the canonical gate with a machine-rendered combined command. Read
+skill's JSON guidance and inspect findings and exit status. Read
 `pnpm exec fallow schema` for the current exit-code contract.

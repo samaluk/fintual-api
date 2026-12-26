@@ -70,10 +70,10 @@ surface in `docs/fallow.md`. Use it when:
 - **Checking architecture rules before editing** — `pnpm exec fallow guard <files>`.
 
 Use `vp run fallow:ci` for the blocking full gate. Its explicit human format and
-the configured positive duplication threshold are required: combined JSON output
-and `dupes --fail-on-issues` alone can report findings but exit successfully.
-See `docs/fallow.md` for the verified native gate contract. For machine output,
-inspect findings as well as status and consult `fallow schema` for exit codes.
+`--fail-on-findings` report and block whole-project findings. Fallow v4 treats
+near clones as advisory, so the gate also checks the native duplication report
+for near clones. See `docs/fallow.md` for the gate contract and `fallow schema`
+for exit codes.
 
 ### Friction logging
 
