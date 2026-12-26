@@ -1,6 +1,9 @@
 # Fallow zero-debt gate proof
 
-## Current gate: Fallow 3.26
+## Historical gate on Fallow 3.26
+
+See [the current gate](fallow.md#gate-and-hooks) for Fallow v4 commands and
+near-clone enforcement.
 
 The setup review rechecked the original reason for separate analyzers, then
 compared the standalone commands with a combined full-repository run in disposable

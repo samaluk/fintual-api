@@ -24,11 +24,23 @@
     ]
   },
   "rules": {
-    "private-type-leaks": "error",
-    "stale-suppressions": "error"
+    "private-type-leak": "error",
+    "stale-suppression": "error",
+    "unused-enum-member": "error",
+    "unused-class-member": "error",
+    "high-cyclomatic-complexity": "error",
+    "high-cognitive-complexity": "error",
+    "high-crap-score": "error",
+    "long-file": "error",
+    "unresolved-import": "error",
+    "duplicate-export": "error",
+    "unresolved-catalog-reference": "error",
+    "misconfigured-dependency-override": "error",
+    "route-collision": "error",
+    "dynamic-segment-name-conflict": "error"
   },
-  "duplicates": {
-    "mode": "semantic",
+  "duplication": {
+    "mode": "loose",
     "near": true,
     "minLines": 8,
     "minTokens": 60,
@@ -36,8 +48,23 @@
     "threshold": 5e-324,
     "ignoreImports": true,
     "ignoredClones": [
-      "dup:d04af01f:2",
-      "dup:c79a6501:2"
+      "dup:daab9adad04af01f:2",
+      "dup:ab4329d1c79a6501:2"
+    ],
+    "normalization": {
+      "ignoreStringValues": true,
+      "ignoreNumericValues": true,
+      "consistentIdentifiers": false
+    },
+    "ignoreSymlinks": false,
+    "tests": {
+      "ignore": false
+    },
+    "ignore": [
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/__tests__/**",
+      "**/__mocks__/**"
     ]
   },
   "health": {
@@ -118,6 +145,7 @@
   },
   "audit": {
     "gate": "all",
+    "failOnFindings": true,
     "typeAware": true
   }
 }
