@@ -214,8 +214,8 @@ importers:
         specifier: 2.15.2
         version: 2.15.2
       mailparser:
-        specifier: 3.15.15
-        version: 3.15.15
+        specifier: 3.15.16
+        version: 3.15.16
     devDependencies:
       '@actual-app/crdt':
         specifier: 3.1.4
@@ -1788,8 +1788,8 @@ packages:
   magicast@0.5.5:
     resolution: {integrity: sha512-UicdXN8zQ3JHlxVq+28afMXPr1z7WNY6+7EJnzTdQWkTAlMLF5fNCCKxJHBQwGaNGR11581EiQmQzx73+MvszA==}
 
-  mailparser@3.15.15:
-    resolution: {integrity: sha512-8wgpiP8CDFm0CW2ru7hlOpWaQRPhEr8NQbKTBJXzaVmyoO800M66O6tJLgwqgjV33hOBBM/xvbfz/x/CdKNFbQ==}
+  mailparser@3.15.16:
+    resolution: {integrity: sha512-Lfi45oOnfGxCZNHS6zUg5Pi29UOn5PyOGKlaCKHCDKTD/KpmwWlwcmD7KlvRbwu6UQs1dBe25SYbMT/i3FQgIA==}
     engines: {node: '>=20.0.0'}
 
   minimist@1.2.8:
@@ -2878,7 +2878,7 @@ snapshots:
 
   '@types/mailparser@3.10.0':
     dependencies:
-      mailparser: 3.15.15
+      mailparser: 3.15.16
 
   '@types/ms@2.1.0': {}
 
@@ -3431,7 +3431,7 @@ snapshots:
       '@babel/types': 7.29.8
       source-map-js: 1.2.1
 
-  mailparser@3.15.15:
+  mailparser@3.15.16:
     dependencies:
       '@zone-eu/mailsplit': 5.4.33
       he: 1.2.0
